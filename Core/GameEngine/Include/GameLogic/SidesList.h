@@ -150,6 +150,7 @@ public:
 	Int getNumSides() { return m_numSides; }
 	void emptySides();
 	void addSide(const Dict* d);
+	void addSkirmishSide(const Dict* d);
 	void removeSide(Int i);
 	inline SidesInfo *getSideInfo(Int side);
 	inline SidesInfo *getSkirmishSideInfo(Int side);
@@ -191,10 +192,10 @@ protected:
 	virtual void loadPostProcess() override;
 
 	Int					m_numSides;
-	SidesInfo		m_sides[MAX_PLAYER_COUNT];
+	SidesInfo		m_sides[MAX_SIDES_COUNT];
 
 	Int					m_numSkirmishSides;
-	SidesInfo		m_skirmishSides[MAX_PLAYER_COUNT];
+	SidesInfo		m_skirmishSides[MAX_SIDES_COUNT];
 
 	TeamsInfoRec	m_teamrec;
 	TeamsInfoRec	m_skirmishTeamrec;

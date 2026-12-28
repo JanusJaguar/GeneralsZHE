@@ -107,7 +107,7 @@ protected:
 	Int							m_waypointBase;
 	Int							m_maxWaypoint;
 
-	AsciiString			m_readPlayerNames[MAX_PLAYER_COUNT];
+	AsciiString			m_readPlayerNames[MAX_SIDES_COUNT];
 
 protected:
 	HTREEITEM addPlayer(Int playerIndx);

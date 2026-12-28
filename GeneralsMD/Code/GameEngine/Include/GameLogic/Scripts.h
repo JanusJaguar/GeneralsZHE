@@ -1089,7 +1089,7 @@ protected:
 	Script				*m_firstScript;
 	static Int		m_curId;
 
-	static ScriptList *s_readLists[MAX_PLAYER_COUNT];
+	static ScriptList *s_readLists[MAX_SIDES_COUNT];
 	static Int				s_numInReadList;
 
 public:
@@ -1124,5 +1124,5 @@ public:
 
 	/// Returns array of script list pointers.  This can only be called once after scripts
 	/// are read, and the caller is responsible for deleting the scripts.
-	static Int getReadScripts(ScriptList *scriptLists[MAX_PLAYER_COUNT]);
+	static Int getReadScripts(ScriptList *scriptLists[MAX_SIDES_COUNT]);
 };

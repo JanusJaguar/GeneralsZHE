@@ -1576,7 +1576,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 					DEBUG_LOG(("ERROR - Unable to read in multiplayer scripts."));
 					return;
 				}
-				ScriptList *scripts[MAX_PLAYER_COUNT];
+				ScriptList *scripts[MAX_SIDES_COUNT];
 				Int count = ScriptList::getReadScripts(scripts);
 				if (count)
 				{

@@ -72,7 +72,7 @@ struct NamedReveal
 struct TScriptListReadInfo
 {
 	Int numLists;
-	ScriptList *readLists[MAX_PLAYER_COUNT];
+	ScriptList *readLists[MAX_SIDES_COUNT];
 };
 
 struct TCounter

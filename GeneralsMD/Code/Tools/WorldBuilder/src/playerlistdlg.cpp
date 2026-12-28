@@ -282,7 +282,7 @@ END_MESSAGE_MAP()
 
 void PlayerListDlg::OnNewplayer()
 {
-	if (m_sides.getNumSides() >= MAX_PLAYER_COUNT - 1) ///Added -1 so we can always have an observer even for Single player games.
+	if (m_sides.getNumSides() >= MAX_SIDES_COUNT - 1) ///Added -1 so we can always have an observer even for Single player games.
 		return;
 
 	AddPlayerDialog addPlyr("");
@@ -584,7 +584,7 @@ void PlayerListDlg::updateTheUI()
 	Dict *playerDict = m_sides.getSideInfo(m_curPlayerIdx)->getDict();
 	Bool isneutral = playerDict->getAsciiString(TheKey_playerName).isEmpty();
 	if( newbtn )
-		newbtn->EnableWindow(m_sides.getNumSides() < MAX_PLAYER_COUNT);
+		newbtn->EnableWindow(m_sides.getNumSides() < MAX_SIDES_COUNT - 1);
 	if( editbtn )
 		editbtn->EnableWindow(!isneutral);
 	if( rmvbtn )

@@ -109,6 +109,19 @@ enum
 };
 
 // ----------------------------------------------------------------------------------------------
+// GeneralsZHE @feature 28/12/2026 Maps and script files can now list more sides than a match can have players,
+// so that every custom faction can have its own scripts in SkirmishScripts.scb. A match still has
+// at most MAX_PLAYER_COUNT players.
+enum
+{
+#if RTS_ZEROHOUR
+	MAX_SIDES_COUNT = 64											///< max number of sides in a map or script file.
+#else
+	MAX_SIDES_COUNT = MAX_PLAYER_COUNT
+#endif
+};
+
+// ----------------------------------------------------------------------------------------------
 /**
 	a bitmask that can uniquely represent each player.
 */

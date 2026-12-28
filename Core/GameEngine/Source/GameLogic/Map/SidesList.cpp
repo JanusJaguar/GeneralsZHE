@@ -255,7 +255,7 @@ Bool SidesList::ParseSidesDataChunk(DataChunkInput &file, DataChunkInfo *info, v
 	TheSidesList->emptySides();
 	for (i=0; i<count; i++)
 	{
-		if (i >= MAX_PLAYER_COUNT) break;
+		if (i >= MAX_SIDES_COUNT) break;
 		Dict d =  file.readDict();
 		TheSidesList->addSide(&d);
 		BuildListInfo* pBuildList;
@@ -300,7 +300,7 @@ Bool SidesList::ParseSidesDataChunk(DataChunkInput &file, DataChunkInfo *info, v
 	if (!file.parse(nullptr)) {
 		throw(ERROR_CORRUPT_FILE_FORMAT);
 	}
-	ScriptList *scripts[MAX_PLAYER_COUNT];
+	ScriptList *scripts[MAX_SIDES_COUNT];
 	count = ScriptList::getReadScripts(scripts);
 	for (i=0; i<count; i++) {
 		if (i<TheSidesList->getNumSides()) {
@@ -375,7 +375,7 @@ void SidesList::WriteSidesDataChunk(DataChunkOutput &chunkWriter)
 		}
 		// END stuff new to K_SIDES_DATA_VERSION_2
 
-		ScriptList *scripts[MAX_PLAYER_COUNT];
+		ScriptList *scripts[MAX_SIDES_COUNT];
 		for (i=0; i<TheSidesList->getNumSides(); i++) {
 			scripts[i] = TheSidesList->getSideInfo(i)->getScriptList();
 		}
@@ -421,7 +421,7 @@ SidesInfo *SidesList::findSkirmishSideInfo(AsciiString name, Int* index /*= null
 	return nullptr;
 }
 
-static AsciiString static_readPlayerNames[MAX_PLAYER_COUNT];
+static AsciiString static_readPlayerNames[MAX_SIDES_COUNT];
 
 /**
 * ParsePlayersDataChunk - read players names data chunk.
@@ -440,11 +440,21 @@ static Bool ParsePlayersDataChunk(DataChunkInput &file, DataChunkInfo *info, voi
 	}
 	Int numNames = file.readInt();
 	Int i;
+	SidesList *sides = (SidesList *)userData;
 	for (i=0; i<numNames; i++) {
-		if (i>=MAX_PLAYER_COUNT) break;
+		if (i>=MAX_SIDES_COUNT) break;
 		static_readPlayerNames[i] = file.readAsciiString();
 		if (readDicts) {
 			Dict sideDict = file.readDict();
+#if RTS_ZEROHOUR
+			// GeneralsZHE @feature 28/12/2026 Add the skirmish players that the map does not list,
+			// so that a custom faction gets its scripts on every map that uses the standard scripts.
+			AsciiString faction = sideDict.getAsciiString(TheKey_playerFaction);
+			if (static_readPlayerNames[i].isNotEmpty() && faction.isNotEmpty() && faction != "FactionCivilian"
+				&& !sides->findSkirmishSideInfo(static_readPlayerNames[i])) {
+				sides->addSkirmishSide(&sideDict);
+			}
+#endif
 		}
 	}
 	DEBUG_ASSERTCRASH(file.atEndOfChunk(), ("Unexpected data left over."));
@@ -487,7 +497,7 @@ void SidesList::prepareForMP_or_Skirmish()
 	}
 	m_teamrec.clear();
 
-	for (i = 0; i < MAX_PLAYER_COUNT; i++) {
+	for (i = 0; i < MAX_SIDES_COUNT; i++) {
 		m_skirmishSides[i].clear();
 	}
 	m_numSkirmishSides = 0;
@@ -531,7 +541,7 @@ void SidesList::prepareForMP_or_Skirmish()
 					DEBUG_LOG(("ERROR - Unable to read in skirmish scripts."));
 					return;
 				}
-				ScriptList *scripts[MAX_PLAYER_COUNT];
+				ScriptList *scripts[MAX_SIDES_COUNT];
 				Int count = ScriptList::getReadScripts(scripts);
 				Int i;
 				for (i=0; i<count; i++) {
@@ -555,7 +565,7 @@ void SidesList::prepareForMP_or_Skirmish()
 					getSkirmishSideInfo(curSide)->setScriptList(scripts[i]);
 					scripts[i] = nullptr;
 				}
-				for (i=0; i<MAX_PLAYER_COUNT; i++) {
+				for (i=0; i<MAX_SIDES_COUNT; i++) {
 					static_readPlayerNames[i].clear();
 				}
 		}
@@ -590,7 +600,7 @@ void SidesList::emptySides()
 
 	m_numSides = 0;
 	m_numSkirmishSides = 0;
-	for (i = 0; i < MAX_PLAYER_COUNT; i++) {
+	for (i = 0; i < MAX_SIDES_COUNT; i++) {
 		m_sides[i].clear();
 		m_skirmishSides[i].clear();
 	}
@@ -604,9 +614,20 @@ void SidesList::emptyTeams()
 
 void SidesList::addSide(const Dict* d)
 {
-	DEBUG_ASSERTCRASH(m_numSides < MAX_PLAYER_COUNT, ("too many players"));
-	if (m_numSides < MAX_PLAYER_COUNT)
+	DEBUG_ASSERTCRASH(m_numSides < MAX_SIDES_COUNT, ("too many players"));
+	if (m_numSides < MAX_SIDES_COUNT)
 		m_sides[m_numSides++].init(d);
+}
+
+void SidesList::addSkirmishSide(const Dict* d)
+{
+	if (m_numSkirmishSides >= MAX_SIDES_COUNT)
+		return;
+
+	SidesInfo &side = m_skirmishSides[m_numSkirmishSides++];
+	side.init(d);
+	if (side.getScriptList() == nullptr)
+		side.setScriptList(newInstance(ScriptList));
 }
 
 void SidesList::addTeam(const Dict* d)
@@ -627,7 +648,7 @@ void SidesList::removeSide(Int i)
 	for ( ; i < m_numSides-1; i++)
 		m_sides[i] = m_sides[i+1];
 
-	for ( ; i < MAX_PLAYER_COUNT; i++)
+	for ( ; i < MAX_SIDES_COUNT; i++)
 		m_sides[i].clear();
 
 	--m_numSides;

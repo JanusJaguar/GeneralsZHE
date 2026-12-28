@@ -1282,8 +1282,8 @@ void ScriptDialog::OnSave()
 	Script *pScript = getCurScript();
 	ScriptGroup *pGroup = getCurGroup();
 
-	ScriptList *scripts[MAX_PLAYER_COUNT];
-	for (i=0; i<MAX_PLAYER_COUNT; i++) {
+	ScriptList *scripts[MAX_SIDES_COUNT];
+	for (i=0; i<MAX_SIDES_COUNT; i++) {
 		scripts[i] = nullptr;
 	}
 
@@ -1566,7 +1566,7 @@ void ScriptDialog::OnLoad()
 			PolygonTrigger::addPolygonTrigger(pTrig);
 		}
 
-		ScriptList *scripts[MAX_PLAYER_COUNT];
+		ScriptList *scripts[MAX_SIDES_COUNT];
 		Int count = ScriptList::getReadScripts(scripts);
 		Int i;
 		for (i=0; i<count; i++) {
@@ -1577,9 +1577,10 @@ void ScriptDialog::OnLoad()
 			} else {
 				Int j;
 				for (j=0; j<m_sides.getNumSides(); j++) {
-					// Using i as an index assumes that i < m_sides.getNumSides.  Is that safe???
- 					AsciiString name = m_sides.getSideInfo(i)->getDict()->getAsciiString(TheKey_playerName);
-					if (name == m_readPlayerNames[j]) {
+					// GeneralsZHE @bugfix 28/12/2026 Look up the map player that has the name of the imported player.
+					// The previous code only worked if both lists had the same players in the same order.
+					AsciiString name = m_sides.getSideInfo(j)->getDict()->getAsciiString(TheKey_playerName);
+					if (name == m_readPlayerNames[i]) {
 						curSide = j;
 						break;
 					}
@@ -1819,7 +1820,7 @@ Bool ScriptDialog::ParsePlayersDataChunk(DataChunkInput &file, DataChunkInfo *in
 	Int numNames = file.readInt();
 	Int i;
 	for (i=0; i<numNames; i++) {
-		if (i>=MAX_PLAYER_COUNT) break;
+		if (i>=MAX_SIDES_COUNT) break;
 		pThis->m_readPlayerNames[i] = file.readAsciiString();
 		if (readDicts) {
 			Dict sideDict = file.readDict();

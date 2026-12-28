@@ -130,6 +130,15 @@ void PlayerList::newGame()
 
 	reset();
 
+	// GeneralsZHE @feature 28/12/2026 A map can list more sides than a match can have players.
+	// Skirmish and multiplayer maps were already reduced to the actual players here.
+	if (TheSidesList->getNumSides() > MAX_PLAYER_COUNT)
+	{
+		while (TheSidesList->getNumSides() > MAX_PLAYER_COUNT)
+			TheSidesList->removeSide(TheSidesList->getNumSides() - 1);
+		TheSidesList->validateSides();
+	}
+
 	// ok, now create the rest of players we need.
 	Bool setLocal = false;
 	for( i = 0; i < TheSidesList->getNumSides(); i++)
