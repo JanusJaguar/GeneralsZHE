@@ -186,7 +186,7 @@ void Intro::doTheSuperHackers()
 	}
 	{
 		// Pretext
-		m_unicodeStrings[0] = TheGameText->FETCH_OR_SUBSTITUTE("CREDITS:CustomIntroPretext", L"Game improved by");
+		m_unicodeStrings[0] = TheGameText->FETCH_OR_SUBSTITUTE("CREDITS:CustomIntroPretext", L"Additional Enhancements by");
 		DisplaySetting setting;
 		setting.font = "Consolas";
 		setting.text = m_unicodeStrings[0].str();
