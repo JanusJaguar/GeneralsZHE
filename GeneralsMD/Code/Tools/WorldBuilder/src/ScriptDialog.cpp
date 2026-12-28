@@ -1842,7 +1842,8 @@ Bool ScriptDialog::ParsePlayersDataChunk(DataChunkInput &file, DataChunkInfo *in
 				// A script list must be created.
 				sides->setScriptList(pList);
 				// Update the dialog.
-				pThis->addPlayer(i);
+				// GeneralsZHE @bugfix 28/12/2026 Use the index of the added side, not its index in the file.
+				pThis->addPlayer(pThis->m_sides.getNumSides() - 1);
 			}
 		}
 	}
