@@ -161,10 +161,29 @@ void Intro::doTheSuperHackers()
 	const Real resolutionScale = GlobalLanguage::getResolutionFontSizeScale(GlobalLanguage::ResolutionFontSizeMethod_Strict);
 	const Int screenWidth = TheDisplay->getWidth();
 	const Int screenHeight = TheDisplay->getHeight();
-	Int centerOffsetY = -(screenHeight * 0.05f);
+	// GeneralsZHE @feature 28/12/2026 Shows the author of this version first, with an optional logo,
+	// and credits The Super Hackers below it. The logo is the mapped image "JanusJaguarLogo", so it can
+	// be changed with a texture and an INI entry. Without that image only the text is shown.
+	const Image* authorLogo = TheMappedImageCollection->findImageByName("JanusJaguarLogo");
+	const Bool hasAuthorLogo = authorLogo != nullptr && authorLogo->getImageWidth() > 0 && authorLogo->getImageHeight() > 0;
+	Int centerOffsetY = -Int(screenHeight * (hasAuthorLogo ? 0.30f : 0.15f));
 
 	// "Consolas" is Windows Vista native, can be installed in 2000, XP
 
+	if (hasAuthorLogo)
+	{
+		// Author logo, fitted into a box while keeping its shape
+		const Real maxLogoWidth = 320.0f;
+		const Real maxLogoHeight = 140.0f;
+		const Real logoScale = std::min(maxLogoWidth / authorLogo->getImageWidth(), maxLogoHeight / authorLogo->getImageHeight());
+		DisplaySetting setting;
+		setting.imageName = "JanusJaguarLogo";
+		setting.centerOffsetY = centerOffsetY;
+		setting.sizeX = (Int)(authorLogo->getImageWidth() * logoScale);
+		setting.sizeY = (Int)(authorLogo->getImageHeight() * logoScale);
+		centerOffsetY += (setting.sizeY + 12) * resolutionScale;
+		settings.push_back(setting);
+	}
 	{
 		// Pretext
 		m_unicodeStrings[0] = TheGameText->FETCH_OR_SUBSTITUTE("CREDITS:CustomIntroPretext", L"Game improved by");
@@ -172,7 +191,30 @@ void Intro::doTheSuperHackers()
 		setting.font = "Consolas";
 		setting.text = m_unicodeStrings[0].str();
 		setting.sizeY = 16;
-		centerOffsetY -= setting.sizeY * resolutionScale * 2;
+		setting.centerOffsetY = centerOffsetY;
+		centerOffsetY += setting.sizeY * resolutionScale * 2;
+		setting.bold = false;
+		setting.centered = true;
+		settings.push_back(setting);
+	}
+	{
+		// Author name
+		DisplaySetting setting;
+		setting.font = "Consolas";
+		setting.text = L"JANUS JAGUAR";
+		setting.sizeY = 32;
+		setting.centerOffsetY = centerOffsetY;
+		centerOffsetY += setting.sizeY * resolutionScale * 2;
+		setting.bold = true;
+		setting.centered = true;
+		settings.push_back(setting);
+	}
+	{
+		// Credit pretext
+		DisplaySetting setting;
+		setting.font = "Consolas";
+		setting.text = L"built on the work of";
+		setting.sizeY = 10;
 		setting.centerOffsetY = centerOffsetY;
 		centerOffsetY += setting.sizeY * resolutionScale * 2;
 		setting.bold = false;
@@ -184,23 +226,10 @@ void Intro::doTheSuperHackers()
 		DisplaySetting setting;
 		setting.font = "Consolas";
 		setting.text = L"THE SUPER HACKERS";
-		setting.sizeY = 32;
-		setting.centerOffsetY = centerOffsetY;
-		centerOffsetY += setting.sizeY * resolutionScale * 2;
-		setting.bold = true;
-		setting.centered = true;
-		settings.push_back(setting);
-	}
-	if constexpr (false)
-	{
-		// Website
-		DisplaySetting setting;
-		setting.font = "Consolas";
-		setting.text = L"thesuperhackers.org";
 		setting.sizeY = 16;
 		setting.centerOffsetY = centerOffsetY;
 		centerOffsetY += setting.sizeY * resolutionScale * 2;
-		setting.bold = false;
+		setting.bold = true;
 		setting.centered = true;
 		settings.push_back(setting);
 	}
@@ -209,8 +238,8 @@ void Intro::doTheSuperHackers()
 		DisplaySetting setting;
 		setting.imageName = "SNHacker2_L";
 		setting.centerOffsetY = centerOffsetY;
-		setting.sizeX = (Int)(122 * 0.50f);
-		setting.sizeY = (Int)(98 * 0.50f);
+		setting.sizeX = (Int)(122 * 0.30f);
+		setting.sizeY = (Int)(98 * 0.30f);
 		settings.push_back(setting);
 	}
 
