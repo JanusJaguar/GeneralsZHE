@@ -1,0 +1,26 @@
+name: Zero Hour exe
+
+# Builds only the playable Zero Hour executable, so a test build does not have to wait for all of GenCI.
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches-ignore:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Zero Hour
+    uses: ./.github/workflows/reusable-build-toolchain.yml
+    with:
+      game: "GeneralsMD"
+      preset: "vc6"
+      tools: false
+      extras: false
