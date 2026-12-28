@@ -1,6 +1,6 @@
 name: Zero Hour exe
 
-# Builds only the playable Zero Hour executable, so a test build does not have to wait for all of GenCI.
+# Builds only the playable Zero Hour executable and its tools (WorldBuilder), so a test build does not have to wait for all of GenCI.
 
 permissions:
   contents: read
@@ -22,5 +22,5 @@ jobs:
     with:
       game: "GeneralsMD"
       preset: "vc6"
-      tools: false
+      tools: true
       extras: false
