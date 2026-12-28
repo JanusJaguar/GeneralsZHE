@@ -110,6 +110,26 @@ const FieldParse ChallengeGenerals::s_fieldParseTable[] =
 	{ "GeneralPersona9", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[9] ) },
 	{ "GeneralPersona10", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[10] ) },
 	{ "GeneralPersona11", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[11] ) },
+	{ "GeneralPersona12", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[12] ) },
+	{ "GeneralPersona13", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[13] ) },
+	{ "GeneralPersona14", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[14] ) },
+	{ "GeneralPersona15", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[15] ) },
+	{ "GeneralPersona16", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[16] ) },
+	{ "GeneralPersona17", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[17] ) },
+	{ "GeneralPersona18", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[18] ) },
+	{ "GeneralPersona19", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[19] ) },
+	{ "GeneralPersona20", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[20] ) },
+	{ "GeneralPersona21", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[21] ) },
+	{ "GeneralPersona22", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[22] ) },
+	{ "GeneralPersona23", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[23] ) },
+	{ "GeneralPersona24", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[24] ) },
+	{ "GeneralPersona25", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[25] ) },
+	{ "GeneralPersona26", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[26] ) },
+	{ "GeneralPersona27", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[27] ) },
+	{ "GeneralPersona28", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[28] ) },
+	{ "GeneralPersona29", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[29] ) },
+	{ "GeneralPersona30", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[30] ) },
+	{ "GeneralPersona31", ChallengeGenerals::parseGeneralPersona, nullptr, offsetof( ChallengeGenerals, m_position[31] ) },
 	{ nullptr, nullptr, nullptr, 0 }
 };
 
@@ -139,6 +159,10 @@ const GeneralPersona* ChallengeGenerals::getPlayerGeneralByCampaignName( AsciiSt
 
 const GeneralPersona* ChallengeGenerals::getGeneralByGeneralName( AsciiString name ) const
 {
+	// Unused slots have empty names and must not be found.
+	if (name.isEmpty())
+		return nullptr;
+
 	for (Int i = 0; i < NUM_GENERALS; i++)
 	{
 		AsciiString generalName = m_position[i].getBioName();
@@ -150,6 +174,10 @@ const GeneralPersona* ChallengeGenerals::getGeneralByGeneralName( AsciiString na
 
 const GeneralPersona* ChallengeGenerals::getGeneralByTemplateName( AsciiString name ) const
 {
+	// Unused slots have empty names and must not be found.
+	if (name.isEmpty())
+		return nullptr;
+
 	for (Int i = 0; i < NUM_GENERALS; i++)
 	{
 		AsciiString templateName = m_position[i].getPlayerTemplateName();

@@ -35,8 +35,9 @@
 #include "Common/Overridable.h"
 
 // DEFINES ////////////////////////////////////////////////////////////////////////////////////////
-//static const Int NUM_GENERALS = 12;  // ChallengeMenu.wnd dependent
-#define NUM_GENERALS (12)
+// GeneralsZHE @feature 28/12/2026 Raised from 12. Slots that ChallengeMode.ini does not define, or that have no
+// GeneralPosition button in ChallengeMenu.wnd, stay unused.
+#define NUM_GENERALS (32)
 
 // FORWARD REFERENCES /////////////////////////////////////////////////////////////////////////////
 class Image;
@@ -77,8 +78,11 @@ private:
 
 public:
 	GeneralPersona() :
+		m_bStartsEnabled(FALSE),
 		m_imageBioPortraitSmall(nullptr),
-		m_imageBioPortraitLarge(nullptr)
+		m_imageBioPortraitLarge(nullptr),
+		m_imageDefeated(nullptr),
+		m_imageVictorious(nullptr)
 	{
 	}
 //	~GeneralPersona();
