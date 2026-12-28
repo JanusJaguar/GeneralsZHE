@@ -270,6 +270,15 @@ Real OptionPreferences::getScrollFactor()
 	return factor/100.0f;
 }
 
+Bool OptionPreferences::getWidescreenCamera() const
+{
+	OptionPreferences::const_iterator it = find("WidescreenCamera");
+	if (it == end())
+		return TRUE;
+
+	return stricmp(it->second.str(), "no") != 0;
+}
+
 Bool OptionPreferences::getDrawScrollAnchor()
 {
 	OptionPreferences::const_iterator it = find("DrawScrollAnchor");

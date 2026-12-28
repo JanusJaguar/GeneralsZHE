@@ -220,6 +220,26 @@ void W3DView::setHeight(Int height)
 }
 
 //-------------------------------------------------------------------------------------------------
+// GeneralsZHE @feature 27/12/2026 The horizontal field of view now widens on displays
+// that are wider than 4:3. Originally it was always 50 degrees, which cropped the top and bottom of the
+// view on widescreen and made the camera look closer than on 4:3 with the same camera height.
+//-------------------------------------------------------------------------------------------------
+Real W3DView::getDefaultFieldOfView() const
+{
+	const Real originalFov = DEG_TO_RADF(50.0f);
+	const Real originalAspect = 4.0f / 3.0f;
+
+	if (!TheGlobalData->m_widescreenCamera || TheDisplay->getHeight() == 0)
+		return originalFov;
+
+	const Real aspect = (Real)TheDisplay->getWidth() / (Real)TheDisplay->getHeight();
+	if (aspect <= originalAspect)
+		return originalFov;
+
+	return 2.0f * atan(tan(originalFov * 0.5f) * (aspect / originalAspect));
+}
+
+//-------------------------------------------------------------------------------------------------
 /** Sets the width of the viewport, while maintaining original camera perspective. */
 //-------------------------------------------------------------------------------------------------
 void W3DView::setWidth(Int width)
@@ -235,7 +255,8 @@ void W3DView::setWidth(Int width)
 
 	//we want to maintain the same scale, so we'll need to adjust the fov.
 	//default W3D fov for full-screen is 50 degrees.
-	m_3DCamera->Set_View_Plane((Real)width/(Real)TheDisplay->getWidth()*DEG_TO_RADF(50.0f),-1);
+	m_FOV = getDefaultFieldOfView();
+	m_3DCamera->Set_View_Plane((Real)width/(Real)TheDisplay->getWidth()*m_FOV,-1);
 
 	m_cameraAreaConstraintsValid = false;
 	m_recalcCamera = true;
@@ -287,7 +308,7 @@ void W3DView::buildCameraPosition( Vector3& sourcePos, Vector3& targetPos )
 	if (m_useRealZoomCam) //WST 10/10/2002 Real Zoom using FOV
 	{
 		Real cappedZoom = std::clamp(zoom, MIN_CAPPED_ZOOM, 1.0f);
-		m_FOV = DEG_TO_RADF(50.0f) * cappedZoom * cappedZoom;
+		m_FOV = getDefaultFieldOfView() * cappedZoom * cappedZoom;
 	}
 	else
 	{
@@ -3699,7 +3720,7 @@ void W3DView::cameraDisableRealZoomMode() //WST added 10/18/2002
 	m_useRealZoomCam = false;
 	m_FXPitch = 1.0f;	//Reset to default
 	//m_zoom = 1.0f;
-	m_FOV = DEG_TO_RADF(50.0f);
+	m_FOV = getDefaultFieldOfView();
 	m_recalcCamera = true;
 	updateView();
 }

@@ -300,6 +300,7 @@ private:
 	Bool m_recalcCamera; ///< Recalculates the camera transform in the next render update
 
 	Real getHeightAroundPos(Real x, Real y, Real terrainSampleSize = TERRAIN_SAMPLE_SIZE) const;
+	Real getDefaultFieldOfView() const; ///< Horizontal field of view for the current display aspect ratio
 	Real getCameraOffsetZ() const;
 	Real getDesiredHeight(Real x, Real y) const;
 	Real getDesiredZoom(Real x, Real y) const;
